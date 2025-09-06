@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap');
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: #f8f9fa; /* Fondo claro */
+    color: #343a40; /* Texto oscuro general */
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    color: #343a40;
+}
+
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    color: #dc3545 !important; /* Rojo para la marca */
+}
+
+.btn-warning {
+    background-color: #ffc107; /* Amarillo de Bootstrap */
+    border-color: #ffc107;
+    color: #212529; /* Texto oscuro para el botón */
+    font-weight: 600;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+}
+
+/* Estilos para las tarjetas de categoría (index.php) */
+.category-card {
+    height: 250px;
+    border: none;
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra suave */
+}
+
+.category-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Más oscuro para contraste */
+    z-index: 1;
+    transition: background-color 0.3s ease;
+}
+
+.category-card .card-body {
+    position: relative;
+    z-index: 2;
+    display: flex; /* Asegura el centrado con Bootstrap d-flex */
+    align-items: center;
+    justify-content: center;
+    height: 100%; /* Para que el contenido ocupe toda la tarjeta */
+}
+
+.category-card .card-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem; /* Tamaño de fuente más grande */
+    color: #ffffff;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7); /* Sombra más pronunciada */
+}
+
+.category-card:hover {
+    transform: scale(1.03); /* Zoom ligeramente menor */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.category-card:hover::after {
+    background-color: rgba(0, 0, 0, 0.3); /* Aclara un poco menos */
+}
+
+/* Estilos para las tarjetas de producto (menu.php) */
+.card {
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden; /* Para las imágenes */
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.card-img-top {
+    height: 180px; /* Altura fija para las imágenes de producto */
+    object-fit: cover; /* Ajusta la imagen sin distorsionarla */
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+.card-body {
+    padding: 1.25rem;
+}
+.card-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+.card-text {
+    color: #dc3545; /* Precio en color rojo */
+    font-weight: 700;
+}
+.btn-add {
+    background-color: #28a745; /* Botón verde */
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto; /* Centrar el botón */
+    transition: background-color 0.2s;
+}
+.btn-add:hover {
+    background-color: #218838;
+}
+
+/* Estilos para la lista de categorías en menu.php (cuando hay sub-categorías) */
+.list-group-item {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #495057;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #e9ecef;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.list-group-item:hover {
+    background-color: #e2f2ff; /* Un azul muy suave al pasar el mouse */
+    color: #007bff; /* Texto azul de Bootstrap */
+    transform: translateX(5px);
+}
+
+/* Estilo para el carrusel de promociones */
+.carousel-item {
+    height: 400px; /* Altura fija para el carrusel */
+    background-position: center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+
+.carousel-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); /* Capa oscura para que el texto resalte */
+    z-index: 1;
+}
+
+.carousel-caption {
+    position: relative; /* Para que esté sobre la capa oscura */
+    z-index: 2;
+    padding-bottom: 30px; /* Ajuste para que no quede pegado al borde */
+}
+
+.carousel-caption h5 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.carousel-caption p {
+    font-size: 1.3rem;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+/* Notificación de carrito */
+.alert.position-fixed {
+    z-index: 1080; /* Asegura que la notificación esté por encima de todo */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
